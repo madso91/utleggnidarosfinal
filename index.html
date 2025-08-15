@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+  <title>Utleggsskjema Nidaros Hockey</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+  <img src="nidaros-logo.png" alt="Nidaros Hockey Logo" class="logo"/>
+  <h1>Utleggsskjema</h1>
+
+  <form id="utleggForm" onsubmit="return false;">
+    <label for="navn">Navn</label>
+    <input type="text" id="navn" required/>
+
+    <label>Fødselsdato</label>
+    <div class="dob-row">
+      <input type="text" id="dob-dag" inputmode="numeric" pattern="\d{1,2}" maxlength="2" placeholder="DD" aria-label="Dag" required/>
+      <span>.</span>
+      <input type="text" id="dob-maned" inputmode="numeric" pattern="\d{1,2}" maxlength="2" placeholder="MM" aria-label="Måned" required/>
+      <span>.</span>
+      <input type="text" id="dob-ar" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="ÅÅÅÅ" aria-label="År" required/>
+    </div>
+
+    <label for="adresse">Adresse</label>
+    <input type="text" id="adresse" required/>
+
+    <label for="telefon">Telefonnummer</label>
+    <input type="tel" id="telefon" required/>
+
+    <label for="kontonummer">Kontonummer</label>
+    <input type="text" id="kontonummer" required/>
+
+    <h2>Emne</h2>
+    <input type="text" id="emne" placeholder="F.eks. Utlegg Tore Nordmann Juli" required/>
+
+    <h2>Kvitteringsbilder med formål, beløp og dato</h2>
+    <div id="utleggContainer"></div>
+    <button type="button" id="leggTilUtleggBtn" class="primary">+ Legg til nytt utlegg</button>
+
+    <h3>Total: <span id="totalSum">0.00</span> kr</h3>
+
+    <h2>Signatur</h2>
+    <div class="signature-wrap">
+      <canvas id="signatureCanvas" width="600" height="220"></canvas>
+      <div class="signature-actions">
+        <button type="button" id="clearSignature">Tøm signatur</button>
+      </div>
+    </div>
+
+    <button type="button" id="lastNedPdfBtn" class="accent">📄 Last ned PDF</button>
+  </form>
+
+  <p class="info-text">
+    <strong>Viktig:</strong> Etter at PDF er lastet ned må dokumentet sendes til
+    <a href="mailto:leder@nidaroshockey.no">leder@nidaroshockey.no</a>.
+  </p>
+</div>
+
+<!-- Kamera-modal -->
+<div id="cameraModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <h3>Ta bilde av kvittering</h3>
+    <video id="cameraVideo" autoplay playsinline></video>
+    <canvas id="cameraCanvas" width="1920" height="1080" style="display:none;"></canvas>
+    <div class="modal-actions">
+      <button type="button" id="snapBtn" class="accent">Ta bilde</button>
+      <button type="button" id="closeCameraBtn">Lukk</button>
+    </div>
+    <p class="modal-hint">Tips: For best resultat, hold mobilen horisontalt og fyll hele ruten med kvitteringen.</p>
+  </div>
+</div>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- Tesseract.js for OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
